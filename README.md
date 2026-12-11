@@ -1,2 +1,3 @@
-# professional-profile
-Professional portfolio showcasing my biography, professional experience, academic qualifications, technical skills and certifications as a Software Development Facilitator.
+A personal professional profile showcasing my background and experience in higher education, technology facilitation, academic development, and continuous learning. It highlights my academic qualifications, professional experience, technical skills, and certifications, as well as my interest in exploring emerging technologies and applying relevant knowledge to teaching and learning.
+
+Will keep adding and changing as I continously grow and learn. 
