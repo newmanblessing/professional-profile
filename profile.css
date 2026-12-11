@@ -87,7 +87,7 @@ nav.sticky a {
 nav.sticky a:hover { background: var(--li-blue-light); color: var(--li-blue-dark); text-decoration: none; }
 nav.sticky a.active { background: var(--li-blue); color: #fff; }
 
-main { padding: 32px 0 64px; }
+main { padding: 40px 0 64px; }
 section { margin-bottom: 24px; }
 
 .card {
