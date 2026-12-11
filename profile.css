@@ -24,6 +24,8 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+p { text-align: justify; }
+
 a { color: var(--li-blue); text-decoration: none; transition: color .2s; }
 a:hover { text-decoration: underline; }
 
@@ -186,6 +188,7 @@ footer {
 @media (max-width: 600px) {
   .hero-inner { flex-direction: column; text-align: center; }
   .contact-links { justify-content: center; }
+  p { text-align: center; }
   .card { padding: 20px; }
   .expertise-grid { grid-template-columns: 1fr; }
   .photo-wrapper { width: 120px; height: 120px; }
