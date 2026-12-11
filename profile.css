@@ -141,16 +141,41 @@ h2.section-title::before {
   line-height: 1.6;
 }
 
-.expertise-grid {
+.expertise-tabs {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  list-style: none;
 }
+.expertise-tab {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100%;
+  height: 72px;
+  padding: 11px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--li-blue-light);
+  color: var(--li-blue-dark);
+  font-size: .92rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+.expertise-tab i { color: var(--li-blue); }
+
+@media (max-width: 900px) {
+  .expertise-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 .expertise-card {
   background: var(--li-blue-light);
   border-radius: var(--radius);
   padding: 20px;
-  display: flex; flex-direction: column; gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
 }
 .expertise-icon { font-size: 1.6rem; color: var(--li-blue); }
 .expertise-card h3 { font-size: 1rem; font-weight: 700; color: var(--text); }
@@ -222,7 +247,7 @@ footer {
   .contact-links { justify-content: center; }
   p { text-align: center; }
   .card { padding: 20px; }
-  .expertise-grid { grid-template-columns: 1fr; }
+  .expertise-tabs { grid-template-columns: 1fr; }
   .moment-slide { flex-basis: 85%; }
   .photo-wrapper { width: 120px; height: 120px; }
   .philosophy-card { flex-direction: column; text-align: center; }
