@@ -25,3 +25,58 @@ document.querySelectorAll('nav.sticky a').forEach(anchor => {
     }
   });
 });
+
+const momentsGallery = document.querySelector('.moments-gallery');
+const momentSlides = momentsGallery ? [...momentsGallery.querySelectorAll('.moment-slide')] : [];
+const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+momentSlides.forEach((slide) => {
+  const overlay = document.createElement('span');
+  overlay.className = 'moment-overlay';
+  overlay.setAttribute('aria-hidden', 'true');
+  overlay.textContent = slide.querySelector('img').alt;
+  slide.append(overlay);
+});
+
+if (momentsGallery && momentSlides.length > 1 && !prefersReducedMotion) {
+  const clonedSlides = momentSlides.map((slide) => {
+    const clone = slide.cloneNode(true);
+    clone.setAttribute('aria-hidden', 'true');
+    momentsGallery.append(clone);
+    return clone;
+  });
+  const allSlides = [...momentSlides, ...clonedSlides];
+  const getCurrentSlideIndex = () => {
+    const galleryLeft = momentsGallery.getBoundingClientRect().left;
+    return allSlides.reduce((closestIndex, slide, index) => {
+      const currentDistance = Math.abs(slide.getBoundingClientRect().left - galleryLeft);
+      const closestDistance = Math.abs(allSlides[closestIndex].getBoundingClientRect().left - galleryLeft);
+      return currentDistance < closestDistance ? index : closestIndex;
+    }, 0);
+  };
+
+  window.setInterval(() => {
+    if (document.hidden || momentsGallery.matches(':hover') || momentsGallery.contains(document.activeElement)) return;
+
+    const currentIndex = getCurrentSlideIndex();
+    if (currentIndex >= momentSlides.length) {
+      momentsGallery.scrollLeft -= clonedSlides[0].getBoundingClientRect().left - momentSlides[0].getBoundingClientRect().left;
+      return;
+    }
+
+    const nextIndex = currentIndex + 1;
+    const nextSlide = allSlides[nextIndex];
+    const galleryLeft = momentsGallery.getBoundingClientRect().left;
+    const left = momentsGallery.scrollLeft + nextSlide.getBoundingClientRect().left - galleryLeft;
+
+    momentsGallery.scrollTo({ left, behavior: 'smooth' });
+
+    if (nextIndex === momentSlides.length) {
+      window.setTimeout(() => {
+        if (getCurrentSlideIndex() >= momentSlides.length) {
+          momentsGallery.scrollLeft -= clonedSlides[0].getBoundingClientRect().left - momentSlides[0].getBoundingClientRect().left;
+        }
+      }, 700);
+    }
+  }, 4000);
+}
