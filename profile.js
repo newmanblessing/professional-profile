@@ -2,6 +2,16 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
 const navLinks = document.querySelectorAll('nav.sticky a');
 const sections = [...document.querySelectorAll('main section')];
+const sectionNav = document.querySelector('nav.sticky');
+
+const updateSectionNavHeight = () => {
+  if (sectionNav) {
+    document.documentElement.style.setProperty('--sticky-nav-height', `${sectionNav.offsetHeight}px`);
+  }
+};
+
+updateSectionNavHeight();
+window.addEventListener('resize', updateSectionNavHeight);
 
 const observer = new IntersectionObserver((entries) => {
   entries.forEach((entry) => {
@@ -19,7 +29,7 @@ document.querySelectorAll('nav.sticky a').forEach(anchor => {
     e.preventDefault();
     const target = document.querySelector(this.getAttribute('href'));
     if (target) {
-      const offset = 70;
+      const offset = sectionNav ? sectionNav.offsetHeight : 70;
       const top = target.getBoundingClientRect().top + window.pageYOffset - offset;
       window.scrollTo({ top, behavior: 'smooth' });
     }
